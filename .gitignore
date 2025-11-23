@@ -1,0 +1,9 @@
+*.txt
+*.pdf
+*.docx
+*.xlsx
+*.json
+*.htm
+*.webp
+test*.*
+*.bak
