@@ -105,6 +105,7 @@ def ExcelSummary(filename,sheet,file_month):
             
         lastdate=date
 
+
             
         date_object = datetime.strptime(date, "%Y-%m-%d_%H:%M")
         datestr=date_object.strftime("%a, %d.%b %H:%M")
