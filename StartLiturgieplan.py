@@ -9,15 +9,21 @@ import docx2txt
 import re
 from datetime import datetime
 import locale
+import os
 
 def readWordFile():
-    text = docx2txt.process("Terminplan für Kommunionhelfer_12_25_01_26.docx")
+    #find folder where this script is and read the docx file there^
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    os.chdir(script_dir)
+
+    text = docx2txt.process("Terminplan für Lektoren_ Kommunionhelfer_01_02_27.docx")
     textarr = text.split("\n")
     locale.setlocale(locale.LC_ALL, 'de_DE.UTF-8')
     datestr=None
     datestr_save=None
     resultline=None
     count=0
+    lines=0
     output_file = open("input.txt", "w", encoding="utf-8")
     for line in textarr:
         #Sonntag, 1. Dezember 2024
@@ -36,6 +42,7 @@ def readWordFile():
                 print (resultline)
                 if resultline:
                     output_file.write(resultline + "\n")
+                    lines+=1
 
             #print (count)
             resultline=""
@@ -52,6 +59,7 @@ def readWordFile():
                 print (resultline)
                 if resultline:
                     output_file.write(resultline + "\n")
+                    lines+=1
             #print (count)
             
         timematch1=re.search(r"(\d+)\.(\d+) Uhr", line)
@@ -83,8 +91,10 @@ def readWordFile():
     if resultline:
         print (resultline)
         output_file.write(resultline + "\n")
+        lines+=1
 
     print ("Check: Serach (:) - pages: {} and check how many pages".format(count))
+    print ("Create {} lines in nuudel".format(lines))
     output_file.close()
 
 
